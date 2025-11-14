@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Manipulation with Events</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 50px;
+        }
+        #myButton {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        #message {
+            margin-top: 20px;
+            font-size: 18px;
+            color: blue;
+        }
+        .highlight {
+            background-color: yellow;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>DOM Manipulation Example</h1>
+
+    <button id="myButton">Click Me!</button>
+
+    <p id="message">This is a paragraph.</p>
+
+    <input type="text" id="myInput" placeholder="Type something here...">
+
+    <script>
+        // Get references to the HTML elements
+        const button = document.getElementById('myButton');
+        const messageParagraph = document.getElementById('message');
+        const inputField = document.getElementById('myInput');
+
+        // Event Listener for a click event on the button
+        button.addEventListener('click', function() {
+            messageParagraph.textContent = 'Button was clicked! Text changed.'; 
+// Change text content
+            messageParagraph.classList.add('highlight'); // Add a CSS class
+        });
+
+        // Event Listener for a change event on the input field
+        inputField.addEventListener('change', function() {
+            alert('Input field value changed to: ' + inputField.value);
+ // Show an alert
+            messageParagraph.textContent = 'You typed: ' + inputField.value; // Update paragraph with input value
+            messageParagraph.classList.remove('highlight'); // Remove a CSS class
+        });
+
+        // Event Listener for a mouseover event on the paragraph
+        messageParagraph.addEventListener('mouseover', function() {
+            messageParagraph.style.color = 'red'; // Change inline style
+        });
+
+        // Event Listener for a mouseout event on the paragraph
+        messageParagraph.addEventListener('mouseout', function() {
+            messageParagraph.style.color = 'green'; // Revert inline style
+        });
+    </script>
+
+</body>
+</html>
